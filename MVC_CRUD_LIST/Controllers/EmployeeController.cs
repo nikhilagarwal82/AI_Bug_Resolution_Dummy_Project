@@ -1,5 +1,6 @@
-﻿using MVC_CRUD_LIST.Models;
+using MVC_CRUD_LIST.Models;
 using MVC_CRUD_LIST.Repository;
+using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 
@@ -41,6 +42,11 @@ namespace MVC_CRUD_LIST.Controllers
                 rep.InsertEmployee(emp);
                 return RedirectToAction("Index");
             }
+            catch (Exception ex) when (ex.Message == "name already exists")
+            {
+                ModelState.AddModelError("Name", ex.Message);
+                return View(emp);
+            }
             catch
             {
                 return View();
@@ -64,6 +70,11 @@ namespace MVC_CRUD_LIST.Controllers
             {
                 rep.UpdateEmployee(emp);
                 return RedirectToAction("Index");
+            }
+            catch (Exception ex) when (ex.Message == "name already exists")
+            {
+                ModelState.AddModelError("Name", ex.Message);
+                return View(emp);
             }
             catch
             {
