@@ -1,4 +1,5 @@
-﻿using MVC_CRUD_LIST.Models;
+using MVC_CRUD_LIST.Models;
+using System;
 using System.Collections.Generic;
 
 namespace MVC_CRUD_LIST.Repository
@@ -12,10 +13,10 @@ namespace MVC_CRUD_LIST.Repository
             new Employee()
             {
                 EmployeeID = 1,
-                Name = "Nikhil Agarwal",
-                Age = 45,
-                State = "Maharashtra",
-                Country = "India"
+                Name = "Salahuddin Ahmed",
+                Age = 38,
+                State = "Dhaka",
+                Country = "Bangladesh"
             }
             };
         }
@@ -27,11 +28,21 @@ namespace MVC_CRUD_LIST.Repository
 
         public static void InsertEmployeeList(Employee emp)
         {
+            if (NameExists(emp.Name))
+            {
+                throw new Exception("name already exists");
+            }
+
             empList.Add(emp);
         }
 
         public static void UpdateEmployeeList(Employee emp)
         {
+            if (NameExists(emp.Name, emp.EmployeeID))
+            {
+                throw new Exception("name already exists");
+            }
+
             Employee empUpdate = empList.Find(x => x.EmployeeID == emp.EmployeeID);
             empUpdate.Name = emp.Name;
             empUpdate.Age = emp.Age;
@@ -42,6 +53,13 @@ namespace MVC_CRUD_LIST.Repository
         {
             Employee empDelete = empList.Find(x => x.EmployeeID == id);
             empList.Remove(empDelete);
+        }
+
+        private static bool NameExists(string name, int? excludeEmployeeId = null)
+        {
+            return empList.Exists(x =>
+                x.EmployeeID != excludeEmployeeId &&
+                string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase));
         }
     }
 }
